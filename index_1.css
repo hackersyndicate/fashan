@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ronin Syndicate — Gear For Warriors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #CC0000;
+    --red-bright: #FF1A1A;
+    --red-dark: #8B0000;
+    --black: #0A0A0A;
+    --black-2: #111111;
+    --black-3: #1A1A1A;
+    --gray: #2A2A2A;
+    --gray-light: #555;
+    --white: #F0EDE8;
+    --white-dim: #B0ADA8;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Rajdhani', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* --- CAPA DEL CONEJO OPERADOR --- */
+  body::after {
+    content: '';
+    position: fixed;
+    top: 50%;
+    right: 8%; /* Ajusta este valor para moverlo horizontalmente */
+    transform: translateY(-50%);
+    width: 450px; 
+    height: 450px;
+    background-image: url("ronin/index/img/operador-rabbir.jpg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    pointer-events: none;
+    z-index: 1; /* Detrás del contenido principal */
+    opacity: 0.7;
+    filter: drop-shadow(0px 0px 25px rgba(204, 0, 0, 0.15));
+  }
+
+  /* --- EFECTO DE RUIDO TÁCTICO --- */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9000; /* Siempre arriba para dar textura */
+    opacity: 0.4;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--red);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, width 0.2s, height 0.2s;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid var(--red);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.15s ease, opacity 0.3s;
+    opacity: 0.5;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 48px;
+    background: linear-gradient(to bottom, rgba(10,10,10,0.95), transparent);
+    border-bottom: 1px solid rgba(204,0,0,0.15);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 4px;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--red); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--white-dim);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -3px; left: 0;
+    width: 0; height: 1px;
+    background: var(--red);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    background: var(--red);
+    color: var(--white) !important;
+    padding: 8px 20px;
+    font-family: 'Share Tech Mono', monospace !important;
+    font-size: 11px !important;
+    letter-spacing: 2px;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: background 0.2s, transform 0.1s !important;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+  .nav-cta:hover { background: var(--red-bright) !important; transform: scale(1.03); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 120px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-content { position: relative; z-index: 10; } /* Aseguramos que el texto esté sobre el conejo */
+  .hero-tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.2s forwards;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 9vw, 130px);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.4s forwards;
+  }
+  .hero-title .line-red { color: var(--red); display: block; }
+  .hero-title .line-stroke {
+    -webkit-text-stroke: 1px var(--white);
+    color: transparent;
+    display: block;
+  }
+  .hero-desc {
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--white-dim);
+    max-width: 420px;
+    margin-bottom: 40px;
+    font-weight: 500;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.6s forwards;
+  }
+  .hero-btns {
+    display: flex; gap: 16px; align-items: center;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.8s forwards;
+  }
+  .btn-primary {
+    background: var(--red);
+    color: var(--white);
+    padding: 14px 36px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 3px;
+    text-decoration: none;
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--red-bright); transform: translateY(-2px); }
+  .btn-ghost {
+    color: var(--white-dim);
+    padding: 14px 20px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-decoration: none;
+    border-bottom: 1px solid var(--gray-light);
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--white); border-color: var(--red); }
+
+  /* Hero visual (Círculos decorativos) */
+  .hero-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 600px;
+    opacity: 0;
+    animation: fadeIn 1s 0.5s forwards;
+    z-index: 5;
+  }
+  .hero-badge {
+    width: 380px; height: 380px;
+    border: 1px solid rgba(204,0,0,0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    animation: slowSpin 30s linear infinite;
+  }
+  .hero-badge-inner {
+    width: 220px; height: 220px;
+    background: rgba(26, 26, 26, 0.4); /* Más transparente para que pase el conejo */
+    border: 2px solid var(--red);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    animation: slowSpinReverse 30s linear infinite;
+    box-shadow: 0 0 60px rgba(204,0,0,0.2);
+  }
+  .badge-symbol { font-size: 64px; color: var(--red); }
+  .badge-text { font-family: 'Share Tech Mono', monospace; font-size: 9px; letter-spacing: 3px; color: var(--white-dim); }
+
+  .tick {
+    position: absolute;
+    width: 2px; height: 12px;
+    background: var(--red);
+    top: -6px; left: 50%;
+  }
+
+  @keyframes slowSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes slowSpinReverse { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  /* STRIP */
+  .strip {
+    border-top: 1px solid rgba(204,0,0,0.3);
+    border-bottom: 1px solid rgba(204,0,0,0.3);
+    background: var(--red-dark);
+    padding: 14px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative; z-index: 20;
+  }
+  .strip-inner {
+    display: inline-block;
+    animation: marquee 18s linear infinite;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    letter-spacing: 6px;
+    color: rgba(240,237,232,0.7);
+  }
+  .strip-sep { color: var(--red-bright); margin: 0 20px; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* CATEGORIES & PRODUCTS (Estilos simplificados para el ejemplo) */
+  .section { padding: 100px 48px; position: relative; z-index: 20; background: var(--black); }
+  .section-header { margin-bottom: 60px; border-bottom: 1px solid var(--gray); padding-bottom: 24px; display: flex; justify-content: space-between; align-items: flex-end; }
+  .section-title { font-family: 'Bebas Neue', sans-serif; font-size: 64px; line-height: 1; }
+  
+  .categories, .products-grid { display: grid; gap: 20px; }
+  .categories { grid-template-columns: repeat(3, 1fr); }
+  .products-grid { grid-template-columns: repeat(4, 1fr); }
+
+  .cat-card, .prod-card {
+    background: var(--black-3);
+    padding: 24px;
+    border: 1px solid var(--gray);
+    transition: 0.3s;
+  }
+  .cat-card:hover, .prod-card:hover { border-color: var(--red); }
+
+  /* MANIFESTO */
+  .manifesto {
+    padding: 100px 48px;
+    background: var(--red-dark);
+    position: relative;
+    z-index: 20;
+  }
+  .manifesto-quote { font-family: 'Bebas Neue', sans-serif; font-size: 64px; line-height: 1; margin-bottom: 20px; }
+
+  /* FOOTER */
+  footer { background: var(--black-2); padding: 60px 48px; position: relative; z-index: 20; border-top: 1px solid var(--gray); }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-visual, body::after { display: none; }
+    .categories, .products-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <a href="#" class="nav-logo">RONIN <span>SYNDICATE</span></a>
+  <ul class="nav-links">
+    <li><a href="#colecciones">Colecciones</a></li>
+    <li><a href="#productos">Productos</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#" class="nav-cta">Tienda</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-tag">// Gym &amp; Airsoft Tactical Wear</p>
+    <h1 class="hero-title">
+      <span class="line-stroke">GUERRERO</span>
+      <span class="line-red">SIN</span>
+      <span>AMOS</span>
+    </h1>
+    <p class="hero-desc">
+      Ropa diseñada para quienes se forjan en el gimnasio y se prueban en el campo. Cada pieza, una declaración de combate.
+    </p>
+    <div class="hero-btns">
+      <a href="#productos" class="btn-primary">Ver Colección</a>
+      <a href="#nosotros" class="btn-ghost">Nuestra Filosofía →</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-badge">
+      <div class="tick" style="transform: rotate(0deg) translateY(-195px);"></div>
+      <div class="tick" style="transform: rotate(45deg) translateY(-195px);"></div>
+      <div class="tick" style="transform: rotate(90deg) translateY(-195px);"></div>
+      <div class="tick" style="transform: rotate(135deg) translateY(-195px);"></div>
+      <div class="tick" style="transform: rotate(180deg) translateY(-195px);"></div>
+      <div class="tick" style="transform: rotate(225deg) translateY(-195px);"></div>
+      <div class="tick" style="transform: rotate(270deg) translateY(-195px);"></div>
+      <div class="tick" style="transform: rotate(315deg) translateY(-195px);"></div>
+      <div class="hero-badge-inner">
+        <div class="badge-symbol">⚔</div>
+        <div class="badge-text">RONIN SYNDICATE</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <span class="strip-inner">
+    GYM WEAR <span class="strip-sep">✦</span> AIRSOFT TACTICAL <span class="strip-sep">✦</span> COMBAT READY <span class="strip-sep">✦</span> FORGED IN IRON <span class="strip-sep">✦</span> RONIN SYNDICATE <span class="strip-sep">✦</span>
+  </span>
+</div>
+
+<section class="section" id="colecciones">
+  <h2 class="section-title">ARSENAL</h2>
+  <div class="categories">
+    <div class="cat-card"><h3>GYM CORE</h3><p>Rendimiento extremo.</p></div>
+    <div class="cat-card"><h3>AIRSOFT OPS</h3><p>Diseño táctico real.</p></div>
+    <div class="cat-card"><h3>HYBRID STRIKE</h3><p>Del gym al campo.</p></div>
+  </div>
+</section>
+
+<div class="manifesto" id="nosotros">
+  <div class="manifesto-quote">EL RONIN SE FORJA A SÍ MISMO.</div>
+</div>
+
+<footer>
+  <span class="nav-logo">RONIN <span>SYNDICATE</span></span>
+  <p>© 2026 — Equipamiento para el Guerrero Moderno.</p>
+</footer>
+
+<script>
+  // Script para el cursor personalizado
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  
+  function animCursor() {
+    cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+    rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animCursor);
+  }
+  animCursor();
+
+  document.querySelectorAll('button, a, .cat-card, .prod-card').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.transform = 'translate(-50%,-50%) scale(2.5)'; ring.style.opacity = '1'; });
+    el.addEventListener('mouseleave', () => { cursor.style.transform = 'translate(-50%,-50%) scale(1)'; ring.style.opacity = '0.5'; });
+  });
+</script>
+
+</body>
+</html>
